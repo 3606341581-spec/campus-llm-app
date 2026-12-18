@@ -3,13 +3,15 @@
 启动: python app/main.py  ->  http://127.0.0.1:8000
 页面: 登录 / 发布 / 推荐流 / 审核反馈
 """
-import json
 import os
 import sys
 import time
+from typing import Annotated
 
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.exceptions import RequestValidationError
+from pydantic import BaseModel, StrictStr
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -46,18 +48,52 @@ def index():
         return f.read()
 
 
-@app.post("/api/login")
-def login(body: dict):
-    uid = body.get("user_id", "")
-    if uid not in {u["user_id"] for u in DATA["users"]}:
+USER_IDS = frozenset(u["user_id"] for u in DATA["users"])
+MAX_AUDIT_LIMIT = 100
+
+
+class LoginRequest(BaseModel):
+    user_id: StrictStr
+
+
+class PublishRequest(BaseModel):
+    text: StrictStr
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    # 页面直接显示 detail，只回传字段提示，避免回显用户提交的原文。
+    errors = exc.errors()
+    location = errors[0].get("loc", ()) if errors else ()
+    field = location[-1] if location else None
+    hints = {
+        "user_id": "user_id 必须是字符串",
+        "text": "text 必须是字符串",
+        "k": f"k 必须是 1 到 {N_I} 之间的整数",
+        "limit": f"limit 必须是 1 到 {MAX_AUDIT_LIMIT} 之间的整数",
+    }
+    return JSONResponse(status_code=422, content={"detail": hints.get(field, "请求格式错误，请检查 JSON")})
+
+
+def require_user(value: str) -> str:
+    uid = value.strip()
+    if not uid:
+        raise HTTPException(422, "user_id 不能为空")
+    if uid not in USER_IDS:
         raise HTTPException(404, "user not found")
+    return uid
+
+
+@app.post("/api/login")
+def login(body: LoginRequest):
+    uid = require_user(body.user_id)
     return {"user_id": uid, "name": f"用户{uid[1:]}"}
 
 
 @app.post("/api/publish")
-def publish(body: dict):
+def publish(body: PublishRequest):
     """发布内容: 先过审核, 通过后才进入推荐池。"""
-    text = (body.get("text") or "").strip()
+    text = body.text.strip()
     if len(text) < 4:
         raise HTTPException(400, "text too short")
     res = ENGINE["llm"].moderate(text)
@@ -66,10 +102,9 @@ def publish(body: dict):
 
 
 @app.get("/api/recommend")
-def recommend(user_id: str, k: int = 10):
+def recommend(user_id: str, k: Annotated[int, Query(ge=1, le=N_I)] = 10):
     """给指定用户返回 Top-K 推荐, 并附可核验的理由。"""
-    if user_id not in {u["user_id"] for u in DATA["users"]}:
-        raise HTTPException(404, "user not found")
+    user_id = require_user(user_id)
     ck = f"{user_id}:{k}"
     if ck in ENGINE["cache"]:
         return JSONResponse(ENGINE["cache"][ck])
@@ -90,7 +125,7 @@ def recommend(user_id: str, k: int = 10):
 
 
 @app.get("/api/audit")
-def audit(limit: int = 20):
+def audit(limit: Annotated[int, Query(ge=1, le=MAX_AUDIT_LIMIT)] = 20):
     return ENGINE["audit"][-limit:]
 
 
