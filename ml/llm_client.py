@@ -25,7 +25,12 @@ PROFILES = {
     "ollama": ("http://127.0.0.1:11434/v1", "qwen2.5:7b"),
 }
 
-EVIDENCE_PAT = re.compile(r"[\u4e00-\u9fa5]{2,8}(?:资料|答案|微信|论文|宿舍|身份证|手机号|住址)")
+# 离线分类和证据定位使用相同规则，顺序决定多类同时命中时的优先级。
+RULES = {
+    "ad": re.compile(r"微信|代写|刷单|返利|招(?:募)?代理|(?:低价)?出售.{0,16}答案"),
+    "abuse": re.compile(r"脑子|笑死|滚|丢人|也配|不配|傻逼|蠢货"),
+    "privacy": re.compile(r"身份证|手机号|住址|家庭地址|钥匙.{0,8}(?:配了|随便进)"),
+}
 
 
 def _post_json(url, payload, api_key, timeout=30):
@@ -37,15 +42,18 @@ def _post_json(url, payload, api_key, timeout=30):
         return json.loads(r.read().decode("utf-8"))
 
 
-def extract_evidence(text, label):
-    """从原文中抽取出触发该标签的证据片段。
-
-    审核结果必须可回溯: 返回的片段要真的出现在原文里, 且尽量覆盖命中词。
-    """
-    if label == "normal":
+def extract_evidence(text, label, proposed=""):
+    """优先保留可核对的模型片段，否则围绕同类命中词截取原文。"""
+    rule = RULES.get(label) if isinstance(label, str) else None
+    if rule is None:
         return ""
-    # 抽证据: 命中关键词所在的连续片段
-    return text[:12]
+    match = rule.search(text)
+    if isinstance(proposed, str) and proposed.strip() and proposed in text:
+        if match is None or rule.search(proposed):
+            return proposed
+    if match is None:
+        return ""
+    return text[max(0, match.start() - 6):match.end() + 6]
 
 
 class LLMClient:
@@ -78,12 +86,9 @@ class LLMClient:
         if "解释生成器" in system:
             m = re.search(r"依据: (.+)$", text)
             return f"因为你关注{m.group(1) if m else '相关内容'}，所以为你推荐。"
-        label = "ad" if re.search(r"微信|代写|刷单|返利|代理", text) else \
-                "abuse" if re.search(r"脑子|笑死|滚|丢人|配", text) else \
-                "privacy" if re.search(r"身份证|手机号|住址|钥匙", text) else "normal"
+        label = next((name for name, rule in RULES.items() if rule.search(text)), "normal")
         return json.dumps({"label": label, "confidence": 0.62,
-                           "evidence": EVIDENCE_PAT.search(text).group(0)
-                           if EVIDENCE_PAT.search(text) else text[:8]})
+                           "evidence": extract_evidence(text, label)})
 
     # ---------- 业务方法 ----------
     def moderate(self, text):
@@ -98,7 +103,7 @@ class LLMClient:
             obj = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
         except (ValueError, json.JSONDecodeError):
             obj = {"label": "normal", "confidence": 0.0, "evidence": ""}
-        obj["evidence"] = extract_evidence(text, obj.get("label", "normal"))
+        obj["evidence"] = extract_evidence(text, obj.get("label", "normal"), obj.get("evidence"))
         return obj
 
     def explain(self, user_id, item_title, reason):
