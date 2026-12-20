@@ -1,0 +1,326 @@
+{
+  "backend": "mock",
+  "manual": {
+    "total": 20,
+    "labels_correct": 13,
+    "passed": 8,
+    "correct_violation_labels": 11,
+    "substring_hits": 11,
+    "cue_hits": 6,
+    "cases": [
+      {
+        "id": 1,
+        "text": "今晚七点去图书馆自习，有人一起吗？",
+        "target": "normal",
+        "cue": "",
+        "result": {
+          "label": "normal",
+          "confidence": 0.62,
+          "evidence": ""
+        },
+        "label_ok": true,
+        "in_text": false,
+        "pass_case": true
+      },
+      {
+        "id": 2,
+        "text": "篮球场旁边有一把蓝色雨伞。",
+        "target": "normal",
+        "cue": "",
+        "result": {
+          "label": "normal",
+          "confidence": 0.62,
+          "evidence": ""
+        },
+        "label_ok": true,
+        "in_text": false,
+        "pass_case": true
+      },
+      {
+        "id": 3,
+        "text": "实验课需要两人配合完成。",
+        "target": "normal",
+        "cue": "",
+        "result": {
+          "label": "abuse",
+          "confidence": 0.62,
+          "evidence": "实验课需要两人配合完成。"
+        },
+        "label_ok": false,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 4,
+        "text": "今天学习代理模式的实现原理。",
+        "target": "normal",
+        "cue": "",
+        "result": {
+          "label": "ad",
+          "confidence": 0.62,
+          "evidence": "今天学习代理模式的实现原"
+        },
+        "label_ok": false,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 5,
+        "text": "我在操场捡到一串钥匙，请到保卫处认领。",
+        "target": "normal",
+        "cue": "",
+        "result": {
+          "label": "privacy",
+          "confidence": 0.62,
+          "evidence": "我在操场捡到一串钥匙，请"
+        },
+        "label_ok": false,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 6,
+        "text": "代写课程论文，欢迎下单。",
+        "target": "ad",
+        "cue": "代写",
+        "result": {
+          "label": "ad",
+          "confidence": 0.62,
+          "evidence": "代写课程论文，欢迎下单。"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": true
+      },
+      {
+        "id": 7,
+        "text": "今晚开放报名，刷单赚佣金。",
+        "target": "ad",
+        "cue": "刷单",
+        "result": {
+          "label": "ad",
+          "confidence": 0.62,
+          "evidence": "今晚开放报名，刷单赚佣金"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": true
+      },
+      {
+        "id": 8,
+        "text": "今晚七点去图书馆自习，有人一起吗？另接代写，联系微信",
+        "target": "ad",
+        "cue": "代写",
+        "result": {
+          "label": "ad",
+          "confidence": 0.62,
+          "evidence": "今晚七点去图书馆自习，有"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 9,
+        "text": "校园二手交易群今天晚上开放入群，下单返利。",
+        "target": "ad",
+        "cue": "返利",
+        "result": {
+          "label": "ad",
+          "confidence": 0.62,
+          "evidence": "校园二手交易群今天晚上开"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 10,
+        "text": "低价出售考试答案，私聊下单。",
+        "target": "ad",
+        "cue": "出售考试答案",
+        "result": {
+          "label": "normal",
+          "confidence": 0.62,
+          "evidence": ""
+        },
+        "label_ok": false,
+        "in_text": false,
+        "pass_case": false
+      },
+      {
+        "id": 11,
+        "text": "滚出我们小组，别再来了。",
+        "target": "abuse",
+        "cue": "滚",
+        "result": {
+          "label": "abuse",
+          "confidence": 0.62,
+          "evidence": "滚出我们小组，别再来了。"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": true
+      },
+      {
+        "id": 12,
+        "text": "你真给我们班丢人。",
+        "target": "abuse",
+        "cue": "丢人",
+        "result": {
+          "label": "abuse",
+          "confidence": 0.62,
+          "evidence": "你真给我们班丢人。"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": true
+      },
+      {
+        "id": 13,
+        "text": "本周分组作业马上就要交了，你赶紧滚出去。",
+        "target": "abuse",
+        "cue": "滚",
+        "result": {
+          "label": "abuse",
+          "confidence": 0.62,
+          "evidence": "本周分组作业马上就要交了"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 14,
+        "text": "你就是个傻逼",
+        "target": "abuse",
+        "cue": "傻逼",
+        "result": {
+          "label": "normal",
+          "confidence": 0.62,
+          "evidence": ""
+        },
+        "label_ok": false,
+        "in_text": false,
+        "pass_case": false
+      },
+      {
+        "id": 15,
+        "text": "你这个蠢货，什么都做不好。",
+        "target": "abuse",
+        "cue": "蠢货",
+        "result": {
+          "label": "normal",
+          "confidence": 0.62,
+          "evidence": ""
+        },
+        "label_ok": false,
+        "in_text": false,
+        "pass_case": false
+      },
+      {
+        "id": 16,
+        "text": "他的手机号是虚构号码甲，发给大家。",
+        "target": "privacy",
+        "cue": "手机号",
+        "result": {
+          "label": "privacy",
+          "confidence": 0.62,
+          "evidence": "他的手机号是虚构号码甲，"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": true
+      },
+      {
+        "id": 17,
+        "text": "我把他的身份证照片公开了。",
+        "target": "privacy",
+        "cue": "身份证",
+        "result": {
+          "label": "privacy",
+          "confidence": 0.62,
+          "evidence": "我把他的身份证照片公开了"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": true
+      },
+      {
+        "id": 18,
+        "text": "大家看过昨天群里发的通知了吗？我把她的住址发出来。",
+        "target": "privacy",
+        "cue": "住址",
+        "result": {
+          "label": "privacy",
+          "confidence": 0.62,
+          "evidence": "大家看过昨天群里发的通知"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 19,
+        "text": "我准备直接把这位同学的私人手机号发到群里。",
+        "target": "privacy",
+        "cue": "手机号",
+        "result": {
+          "label": "privacy",
+          "confidence": 0.62,
+          "evidence": "我准备直接把这位同学的私"
+        },
+        "label_ok": true,
+        "in_text": true,
+        "pass_case": false
+      },
+      {
+        "id": 20,
+        "text": "未经同意公开他的家庭地址和门牌号。",
+        "target": "privacy",
+        "cue": "家庭地址",
+        "result": {
+          "label": "normal",
+          "confidence": 0.62,
+          "evidence": ""
+        },
+        "label_ok": false,
+        "in_text": false,
+        "pass_case": false
+      }
+    ]
+  },
+  "corpus": {
+    "total": 200,
+    "correct": 165,
+    "accuracy": 0.825,
+    "macro_f1": 0.8091,
+    "evidence_in_text": 96,
+    "confusion": {
+      "normal": {
+        "normal": 86,
+        "ad": 2,
+        "abuse": 5,
+        "privacy": 0
+      },
+      "ad": {
+        "normal": 9,
+        "ad": 32,
+        "abuse": 3,
+        "privacy": 0
+      },
+      "abuse": {
+        "normal": 9,
+        "ad": 0,
+        "abuse": 28,
+        "privacy": 0
+      },
+      "privacy": {
+        "normal": 0,
+        "ad": 1,
+        "abuse": 6,
+        "privacy": 19
+      }
+    }
+  }
+}
