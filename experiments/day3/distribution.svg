@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f1f5f9"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="40" y="58" font-size="34" font-weight="700" fill="#17324b" text-anchor="start">校园社群  /  数据分布</text>
+<text x="1158" y="55" font-size="18" font-weight="600" fill="#476681" text-anchor="end">DAY 03     •     2026.12.18</text>
+<rect x="40" y="94" width="550" height="294" rx="16" fill="white"/>
+<text x="66" y="138" font-size="23" font-weight="700" fill="#17324b" text-anchor="start">交互行为  ·  记录数</text>
+<text x="66" y="220.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">点击</text>
+<rect x="180" y="205.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="180" y="205.0" width="203.50" height="18" rx="4" fill="#137c80"/>
+<text x="562" y="220.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">3987  75.4%</text>
+<text x="66" y="320.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">收藏</text>
+<rect x="180" y="305.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="180" y="305.0" width="66.50" height="18" rx="4" fill="#137c80"/>
+<text x="562" y="320.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">1303  24.6%</text>
+<rect x="610" y="94" width="550" height="294" rx="16" fill="white"/>
+<text x="636" y="138" font-size="23" font-weight="700" fill="#17324b" text-anchor="start">文本标签  ·  消息数</text>
+<text x="636" y="195.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">正常</text>
+<rect x="750" y="180.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="180.0" width="120.00" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="195.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">400  44.4%</text>
+<text x="636" y="245.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">广告</text>
+<rect x="750" y="230.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="230.0" width="57.00" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="245.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">190  21.1%</text>
+<text x="636" y="295.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">辱骂</text>
+<rect x="750" y="280.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="280.0" width="51.00" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="295.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">170  18.9%</text>
+<text x="636" y="345.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">隐私</text>
+<rect x="750" y="330.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="330.0" width="42.00" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="345.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">140  15.6%</text>
+<rect x="40" y="408" width="550" height="294" rx="16" fill="white"/>
+<text x="66" y="452" font-size="23" font-weight="700" fill="#17324b" text-anchor="start">每人交互的帖子数  ·  用户数</text>
+<text x="66" y="504.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">0–4</text>
+<rect x="180" y="489.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="180" y="489.0" width="32.06" height="18" rx="4" fill="#137c80"/>
+<text x="562" y="504.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">38  11.9%</text>
+<text x="66" y="544.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">5–9</text>
+<rect x="180" y="529.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="180" y="529.0" width="82.69" height="18" rx="4" fill="#137c80"/>
+<text x="562" y="544.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">98  30.6%</text>
+<text x="66" y="584.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">10–19</text>
+<rect x="180" y="569.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="180" y="569.0" width="69.19" height="18" rx="4" fill="#137c80"/>
+<text x="562" y="584.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">82  25.6%</text>
+<text x="66" y="624.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">20–39</text>
+<rect x="180" y="609.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="180" y="609.0" width="66.66" height="18" rx="4" fill="#137c80"/>
+<text x="562" y="624.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">79  24.7%</text>
+<text x="66" y="664.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">40–60</text>
+<rect x="180" y="649.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="180" y="649.0" width="19.41" height="18" rx="4" fill="#137c80"/>
+<text x="562" y="664.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">23  7.2%</text>
+<rect x="610" y="408" width="550" height="294" rx="16" fill="white"/>
+<text x="636" y="452" font-size="23" font-weight="700" fill="#17324b" text-anchor="start">每人好友数  ·  用户数</text>
+<text x="636" y="504.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">0–3</text>
+<rect x="750" y="489.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="489.0" width="37.97" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="504.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">45  14.1%</text>
+<text x="636" y="544.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">4–5</text>
+<rect x="750" y="529.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="529.0" width="66.66" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="544.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">79  24.7%</text>
+<text x="636" y="584.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">6–7</text>
+<rect x="750" y="569.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="569.0" width="101.25" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="584.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">120  37.5%</text>
+<text x="636" y="624.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">8–9</text>
+<rect x="750" y="609.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="609.0" width="47.25" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="624.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">56  17.5%</text>
+<text x="636" y="664.0" font-size="18" font-weight="400" fill="#17324b" text-anchor="start">10–15</text>
+<rect x="750" y="649.0" width="270.00" height="18" rx="4" fill="#edf2f7"/>
+<rect x="750" y="649.0" width="16.88" height="18" rx="4" fill="#4262b6"/>
+<text x="1132" y="664.0" font-size="16" font-weight="500" fill="#17324b" text-anchor="end">20  6.2%</text>
+<text x="42" y="753" font-size="17" font-weight="400" fill="#49647d" text-anchor="start">来源  data/*.csv    |    条长表示组内占比，灰色全长为 100%。下排按全部用户统计，包含零交互用户。</text>
+</g></svg>

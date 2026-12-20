@@ -1,0 +1,27 @@
+{
+  "logreg_first_weight_original_then_doubled": [
+    0.5,
+    1.0
+  ],
+  "k1_center_and_inertia": [
+    0.0,
+    104.0
+  ],
+  "kmeans_calls_for_two_k_values": 4,
+  "friend_distance_before_then_after": [
+    0.13447012,
+    0.1360886
+  ],
+  "itemknn_cosine": 0.70710678,
+  "web_u0001_returned_then_seen": [
+    10,
+    10
+  ],
+  "text_aba_counts_and_return_count": [
+    [
+      2.0,
+      1.0
+    ],
+    4
+  ]
+}

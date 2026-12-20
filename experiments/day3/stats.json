@@ -1,0 +1,164 @@
+{
+  "context": {
+    "evening_errors": 0,
+    "mismatched_rows": 0,
+    "weekend_errors": 2110
+  },
+  "duplicate_ids": {
+    "items": 0,
+    "texts": 0,
+    "users": 0
+  },
+  "interaction": {
+    "action": {
+      "click": 3987,
+      "collect": 1303
+    },
+    "density": 0.275521,
+    "device": {
+      "android": 1445,
+      "ios": 1799,
+      "web": 2046
+    },
+    "flagged": 264,
+    "invalid_rows": 0,
+    "posts_per_user": {
+      "histogram": {
+        "0": 1,
+        "1": 2,
+        "2": 7,
+        "3": 10,
+        "4": 18,
+        "5": 21,
+        "6": 25,
+        "7": 20,
+        "8": 17,
+        "9": 15,
+        "10": 20,
+        "11": 7,
+        "12": 8,
+        "13": 7,
+        "14": 13,
+        "15": 10,
+        "16": 3,
+        "17": 5,
+        "18": 4,
+        "19": 5,
+        "20": 7,
+        "21": 5,
+        "22": 5,
+        "23": 9,
+        "24": 3,
+        "25": 6,
+        "26": 4,
+        "27": 4,
+        "28": 3,
+        "29": 5,
+        "30": 4,
+        "31": 2,
+        "32": 5,
+        "33": 2,
+        "34": 3,
+        "35": 3,
+        "36": 2,
+        "37": 3,
+        "38": 2,
+        "39": 2,
+        "43": 3,
+        "44": 1,
+        "46": 1,
+        "48": 3,
+        "49": 1,
+        "52": 1,
+        "55": 1,
+        "57": 2,
+        "60": 10
+      },
+      "max": 60,
+      "mean": 16.5312,
+      "median": 11.0,
+      "min": 0
+    },
+    "repeated_pairs": 0,
+    "unique_pairs": 5290
+  },
+  "quality": {
+    "context": {
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "rows": 5290
+    },
+    "interactions": {
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "rows": 5290
+    },
+    "items": {
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "rows": 60
+    },
+    "social": {
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "rows": 971
+    },
+    "texts": {
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "rows": 900
+    },
+    "users": {
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "rows": 320
+    }
+  },
+  "social": {
+    "degree": {
+      "histogram": {
+        "1": 2,
+        "2": 10,
+        "3": 33,
+        "4": 38,
+        "5": 41,
+        "6": 55,
+        "7": 65,
+        "8": 38,
+        "9": 18,
+        "10": 13,
+        "11": 5,
+        "13": 1,
+        "15": 1
+      },
+      "max": 15,
+      "mean": 6.0687,
+      "median": 6.0,
+      "min": 1
+    },
+    "invalid_nodes": 0,
+    "isolated": 0,
+    "mean_weight": 0.6459,
+    "repeated_edges": 0,
+    "self_loops": 0,
+    "unique_edges": 971
+  },
+  "text": {
+    "conflicting_strings": 49,
+    "labels": {
+      "abuse": 170,
+      "ad": 190,
+      "normal": 400,
+      "privacy": 140
+    },
+    "repeat_rows": 779,
+    "sources": {
+      "groupA": 824,
+      "groupB": 76
+    },
+    "split_seed": 7,
+    "test_rows": 225,
+    "test_seen_in_train": 225,
+    "unique": 121
+  }
+}
