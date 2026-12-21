@@ -56,6 +56,45 @@ def extract_evidence(text, label, proposed=""):
     return text[max(0, match.start() - 6):match.end() + 6]
 
 
+MAX_ATTEMPTS = 3  # 首次请求 + 最多两次格式重试
+
+
+class ModerationUnavailable(RuntimeError):
+    """在线输出与本地规则均无法给出有效审核结果。"""
+
+
+def _unique_fields(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("重复字段")
+        obj[key] = value
+    return obj
+
+
+def parse_moderation(raw, text):
+    """只接受单个审核对象。允许完整的 Markdown JSON 代码块。"""
+    if not isinstance(raw, str):
+        raise ValueError("审核响应必须是文本")
+    raw = raw.strip()
+    fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", raw, re.I | re.S)
+    obj = json.loads(fenced.group(1) if fenced else raw, object_pairs_hook=_unique_fields)
+    if not isinstance(obj, dict) or set(obj) != {"label", "confidence", "evidence"}:
+        raise ValueError("审核字段不完整或存在多余字段")
+    label, score, evidence = obj["label"], obj["confidence"], obj["evidence"]
+    if not isinstance(label, str) or label not in ("normal", *RULES):
+        raise ValueError("未知审核标签")
+    # bool 是 int 的子类，必须排除；连写比较也会拒绝 NaN 和无穷大。
+    if type(score) not in (int, float) or not 0 <= score <= 1:
+        raise ValueError("置信度不合法")
+    if not isinstance(evidence, str) or (label == "normal" and evidence != ""):
+        raise ValueError("证据格式与标签不符")
+    evidence = extract_evidence(text, label, evidence)
+    if label != "normal" and not evidence:
+        raise ValueError("缺少可回溯的原文证据")
+    return {"label": label, "confidence": float(score), "evidence": evidence}
+
+
 class LLMClient:
     def __init__(self, backend=None, base_url=None, model=None, api_key=None):
         self.backend = (backend or os.getenv("LLM_BACKEND", "mock")).lower()
@@ -66,7 +105,7 @@ class LLMClient:
         self.calls = 0
 
     # ---------- 低层 ----------
-    def chat(self, messages, temperature=0.2, max_tokens=512):
+    def chat(self, messages, temperature=0.2, max_tokens=512, *, strict_response=False):
         self.calls += 1
         if self.backend == "mock":
             return self._mock(messages)
@@ -74,8 +113,15 @@ class LLMClient:
                    "temperature": temperature, "max_tokens": max_tokens}
         try:
             data = _post_json(f"{self.base_url}/chat/completions", payload, self.api_key)
-            return data["choices"][0]["message"]["content"]
-        except (urllib.error.URLError, TimeoutError, KeyError, ValueError):
+            content = data["choices"][0]["message"]["content"]
+            if not isinstance(content, str):
+                raise ValueError("响应缺少文本")
+            return content
+        except (KeyError, IndexError, TypeError, ValueError, RecursionError) as exc:
+            if strict_response:
+                raise ValueError("模型响应结构无效") from exc
+            return self._mock(messages)
+        except (urllib.error.URLError, TimeoutError):
             # 线上模型不可用时自动降级, 保证课堂演示不中断
             return self._mock(messages)
 
@@ -93,18 +139,26 @@ class LLMClient:
     # ---------- 业务方法 ----------
     def moderate(self, text):
         """输出严格 JSON: label / confidence / evidence。"""
-        raw = self.chat([
-            {"role": "system", "content": "你是校园社群内容审核员, 只输出 JSON, "
-                                          "字段为 label(normal/ad/abuse/privacy), "
-                                          "confidence(0-1), evidence(原文片段)。"},
-            {"role": "user", "content": text},
-        ])
+        instruction = (
+            "审核校园帖子。仅返回一个 JSON 对象，恰好包含 label、confidence、evidence。"
+            "label 只能是 normal、ad、abuse 或 privacy，confidence 是 0 到 1 的数值。"
+            "normal 的 evidence 必须为空字符串，其他标签须引用含判定依据的连续原文。"
+        )
+        messages = [{"role": "system", "content": instruction},
+                    {"role": "user", "content": text}]
+        for attempt in range(MAX_ATTEMPTS):
+            try:
+                raw = self.chat(messages, temperature=0.0, strict_response=True)
+                return parse_moderation(raw, text)
+            except (ValueError, RecursionError):
+                if attempt == 0:
+                    messages[0] = {"role": "system", "content": instruction +
+                                   "上次格式或证据不合格，请重新判断，不要附带解释。"}
+        # 不能把解析失败直接当成正常。离线输出也必须通过同一套检查。
         try:
-            obj = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
-        except (ValueError, json.JSONDecodeError):
-            obj = {"label": "normal", "confidence": 0.0, "evidence": ""}
-        obj["evidence"] = extract_evidence(text, obj.get("label", "normal"), obj.get("evidence"))
-        return obj
+            return parse_moderation(self._mock(messages), text)
+        except (ValueError, RecursionError) as exc:
+            raise ModerationUnavailable("审核结果不可用") from exc
 
     def explain(self, user_id, item_title, reason):
         """把推荐依据改写成一句面向用户的解释。"""
