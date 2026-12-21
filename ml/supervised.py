@@ -27,18 +27,20 @@ class LogisticRegression:
     def __init__(self, lr=0.5, epochs=400, l2=0.01):
         self.lr, self.epochs, self.l2 = lr, epochs, l2
 
-    def fit(self, X, y):
+    def fit(self, X, y, *, on_epoch=None):
         self.n_cls_ = int(y.max()) + 1
         n, d = X.shape
         self.w_ = np.zeros((d, self.n_cls_))
         self.b_ = np.zeros(self.n_cls_)
         Y = _onehot(y, self.n_cls_)
-        for _ in range(self.epochs):
+        for epoch in range(1, self.epochs + 1):
             P = _softmax(X @ self.w_ + self.b_)
             err = P - Y
             # 权重衰减项保证参数不会无限增长
             self.w_ -= self.lr * (X.T @ err / n + self.l2 * self.w_)
             self.b_ -= self.lr * err.mean(axis=0)
+            if on_epoch is not None:
+                on_epoch(epoch, self)
         return self
 
     def predict(self, X):
