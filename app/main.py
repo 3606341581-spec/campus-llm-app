@@ -96,7 +96,10 @@ def publish(body: PublishRequest):
     text = body.text.strip()
     if len(text) < 4:
         raise HTTPException(400, "text too short")
-    res = ENGINE["llm"].moderate(text)
+    try:
+        res = ENGINE["llm"].moderate(text)
+    except llm_client.ModerationUnavailable as exc:
+        raise HTTPException(503, "审核暂不可用，请稍后重试") from exc
     ENGINE["audit"].append({"text": text, **res})
     return {"audit": res, "published": res["label"] == "normal"}
 
