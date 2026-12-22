@@ -1,0 +1,58 @@
+{
+  "seeds": [
+    7,
+    17,
+    27,
+    42,
+    52
+  ],
+  "limits": [
+    5,
+    15,
+    100
+  ],
+  "total": 105,
+  "selected": {
+    "k": 2,
+    "limit": 15,
+    "mean_sil": 0.14328342363537933,
+    "sd_sil": 6.917508321867731e-05,
+    "mean_inertia": 205.12853955501373,
+    "stable_count": 5,
+    "min_size": 151
+  },
+  "representative": {
+    "k": 2,
+    "seed": 7,
+    "limit": 15,
+    "updates": 7,
+    "stable": true,
+    "silhouette": 0.1433467468930097,
+    "inertia": 205.11945639420043,
+    "min_size": 152,
+    "max_size": 168
+  },
+  "profiles": [
+    {
+      "cluster": 0,
+      "users": 168,
+      "mean_posts": 17.761905670166016
+    },
+    {
+      "cluster": 1,
+      "users": 152,
+      "mean_posts": 15.171052932739258
+    }
+  ],
+  "highest_single": {
+    "k": 2,
+    "seed": 17,
+    "limit": 5,
+    "updates": 3,
+    "stable": true,
+    "silhouette": 0.14338669466917967,
+    "inertia": 205.13255698028348,
+    "min_size": 153,
+    "max_size": 167
+  }
+}
