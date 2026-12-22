@@ -97,11 +97,11 @@ def publish(body: PublishRequest):
     if len(text) < 4:
         raise HTTPException(400, "text too short")
     try:
-        res = ENGINE["llm"].moderate(text)
+        res, source = ENGINE["llm"].moderate_with_source(text)
     except llm_client.ModerationUnavailable as exc:
         raise HTTPException(503, "审核暂不可用，请稍后重试") from exc
-    ENGINE["audit"].append({"text": text, **res})
-    return {"audit": res, "published": res["label"] == "normal"}
+    ENGINE["audit"].append({"text": text, "source": source, **res})
+    return {"audit": res, "source": source, "published": res["label"] == "normal"}
 
 
 @app.get("/api/recommend")
@@ -123,7 +123,9 @@ def recommend(user_id: str, k: Annotated[int, Query(ge=1, le=N_I)] = 10):
         out.append({"item_id": it["item_id"], "title": it["title"],
                     "category": it["category"], "score": round(float(S[i, j]), 4),
                     "reason": ENGINE["llm"].explain(user_id, it["title"], reason)})
-    ENGINE["cache"][ck] = out
+    # 网络故障时的临时理由不写入长期缓存，恢复后可重新生成。
+    if not ENGINE["llm"].cooling_down:
+        ENGINE["cache"][ck] = out
     return JSONResponse(out)
 
 
@@ -136,6 +138,7 @@ def audit(limit: Annotated[int, Query(ge=1, le=MAX_AUDIT_LIMIT)] = 20):
 def stats():
     return {"users": N_U, "items": N_I, "interactions": len(DATA["inter"]),
             "llm_backend": ENGINE["llm"].backend, "llm_model": ENGINE["llm"].model,
+            "llm_cooldown": ENGINE["llm"].cooling_down,
             "warm_sec": ENGINE.get("warm_sec"), "cache_size": len(ENGINE["cache"])}
 
 
