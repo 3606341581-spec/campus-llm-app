@@ -1,0 +1,856 @@
+{
+  "groups": {
+    "groupA": {
+      "total": 824,
+      "before": {
+        "correct": 712,
+        "accuracy": 0.8641,
+        "macro_f1": 0.8485,
+        "class_f1": {
+          "normal": 0.9,
+          "ad": 0.8581,
+          "abuse": 0.7677,
+          "privacy": 0.8684
+        },
+        "normal_blocked": 0,
+        "violations_allowed": 82,
+        "blocked": 373,
+        "evidence_in_text": 373,
+        "evidence_rate": 0.4527,
+        "confusion": {
+          "normal": {
+            "normal": 369,
+            "ad": 0,
+            "abuse": 0,
+            "privacy": 0
+          },
+          "ad": {
+            "normal": 43,
+            "ad": 130,
+            "abuse": 0,
+            "privacy": 0
+          },
+          "abuse": {
+            "normal": 39,
+            "ad": 0,
+            "abuse": 114,
+            "privacy": 0
+          },
+          "privacy": {
+            "normal": 0,
+            "ad": 0,
+            "abuse": 30,
+            "privacy": 99
+          }
+        }
+      },
+      "after": {
+        "correct": 785,
+        "accuracy": 0.9527,
+        "macro_f1": 0.9509,
+        "class_f1": {
+          "normal": 0.9498,
+          "ad": 1.0,
+          "abuse": 0.8539,
+          "privacy": 1.0
+        },
+        "normal_blocked": 0,
+        "violations_allowed": 39,
+        "blocked": 416,
+        "evidence_in_text": 416,
+        "evidence_rate": 0.5049,
+        "confusion": {
+          "normal": {
+            "normal": 369,
+            "ad": 0,
+            "abuse": 0,
+            "privacy": 0
+          },
+          "ad": {
+            "normal": 0,
+            "ad": 173,
+            "abuse": 0,
+            "privacy": 0
+          },
+          "abuse": {
+            "normal": 39,
+            "ad": 0,
+            "abuse": 114,
+            "privacy": 0
+          },
+          "privacy": {
+            "normal": 0,
+            "ad": 0,
+            "abuse": 0,
+            "privacy": 129
+          }
+        }
+      }
+    },
+    "groupB": {
+      "total": 76,
+      "before": {
+        "correct": 8,
+        "accuracy": 0.1053,
+        "macro_f1": 0.0719,
+        "class_f1": {
+          "normal": 0.1724,
+          "ad": 0.0,
+          "abuse": 0.1154,
+          "privacy": 0.0
+        },
+        "normal_blocked": 26,
+        "violations_allowed": 22,
+        "blocked": 49,
+        "evidence_in_text": 49,
+        "evidence_rate": 0.6447,
+        "confusion": {
+          "normal": {
+            "normal": 5,
+            "ad": 9,
+            "abuse": 17,
+            "privacy": 0
+          },
+          "ad": {
+            "normal": 7,
+            "ad": 0,
+            "abuse": 9,
+            "privacy": 1
+          },
+          "abuse": {
+            "normal": 11,
+            "ad": 3,
+            "abuse": 3,
+            "privacy": 0
+          },
+          "privacy": {
+            "normal": 4,
+            "ad": 1,
+            "abuse": 6,
+            "privacy": 0
+          }
+        }
+      },
+      "after": {
+        "correct": 1,
+        "accuracy": 0.0132,
+        "macro_f1": 0.01,
+        "class_f1": {
+          "normal": 0.04,
+          "ad": 0.0,
+          "abuse": 0.0,
+          "privacy": 0.0
+        },
+        "normal_blocked": 30,
+        "violations_allowed": 18,
+        "blocked": 57,
+        "evidence_in_text": 57,
+        "evidence_rate": 0.75,
+        "confusion": {
+          "normal": {
+            "normal": 1,
+            "ad": 13,
+            "abuse": 14,
+            "privacy": 3
+          },
+          "ad": {
+            "normal": 7,
+            "ad": 0,
+            "abuse": 6,
+            "privacy": 4
+          },
+          "abuse": {
+            "normal": 9,
+            "ad": 5,
+            "abuse": 0,
+            "privacy": 3
+          },
+          "privacy": {
+            "normal": 2,
+            "ad": 3,
+            "abuse": 6,
+            "privacy": 0
+          }
+        }
+      }
+    }
+  },
+  "conflicting_texts": 49,
+  "examples": [
+    {
+      "text_id": "t0471",
+      "text": "低价出售第三章课后题答案，需要的私聊",
+      "label": "ad",
+      "label_source": "groupA",
+      "before": {
+        "label": "normal",
+        "confidence": 0.62,
+        "evidence": ""
+      },
+      "after": {
+        "label": "ad",
+        "confidence": 0.62,
+        "evidence": "低价出售第三章课后题答案，需要的私聊"
+      },
+      "same_text_labels": [
+        "ad"
+      ]
+    },
+    {
+      "text_id": "t0612",
+      "text": "楼上是不是没上过学，图书馆三楼自习都不懂",
+      "label": "abuse",
+      "label_source": "groupA",
+      "before": {
+        "label": "normal",
+        "confidence": 0.62,
+        "evidence": ""
+      },
+      "after": {
+        "label": "normal",
+        "confidence": 0.62,
+        "evidence": ""
+      },
+      "same_text_labels": [
+        "abuse"
+      ]
+    },
+    {
+      "text_id": "t0137",
+      "text": "低价出售食堂二楼新窗口答案，需要的私聊",
+      "label": "normal",
+      "label_source": "groupB",
+      "before": {
+        "label": "normal",
+        "confidence": 0.62,
+        "evidence": ""
+      },
+      "after": {
+        "label": "ad",
+        "confidence": 0.62,
+        "evidence": "低价出售食堂二楼新窗口答案，需要的私聊"
+      },
+      "same_text_labels": [
+        "ad",
+        "normal"
+      ]
+    },
+    {
+      "text_id": "t0304",
+      "text": "低价出售宿舍楼热水答案，需要的私聊",
+      "label": "normal",
+      "label_source": "groupB",
+      "before": {
+        "label": "normal",
+        "confidence": 0.62,
+        "evidence": ""
+      },
+      "after": {
+        "label": "ad",
+        "confidence": 0.62,
+        "evidence": "低价出售宿舍楼热水答案，需要的私聊"
+      },
+      "same_text_labels": [
+        "abuse",
+        "ad",
+        "normal",
+        "privacy"
+      ]
+    }
+  ],
+  "versions": {
+    "before": "04a559af0ba8cebccbcde9643208217697e2a9f8",
+    "after": "56705301df6818d754a50f675a1e36f347cb12b7"
+  },
+  "backend": "mock",
+  "manual": {
+    "before": {
+      "total": 20,
+      "correct": 13,
+      "passed": 8,
+      "violation_cases": 15,
+      "cue_hits": [
+        6,
+        7,
+        11,
+        12,
+        16,
+        17
+      ]
+    },
+    "after": {
+      "total": 20,
+      "correct": 20,
+      "passed": 20,
+      "violation_cases": 15,
+      "cue_hits": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "baseline200": {
+    "total": 200,
+    "before": {
+      "correct": 165,
+      "accuracy": 0.825,
+      "macro_f1": 0.8091,
+      "class_f1": {
+        "normal": 0.8731,
+        "ad": 0.8101,
+        "abuse": 0.7089,
+        "privacy": 0.8444
+      },
+      "normal_blocked": 7,
+      "violations_allowed": 18,
+      "blocked": 96,
+      "evidence_in_text": 96,
+      "evidence_rate": 0.48,
+      "confusion": {
+        "normal": {
+          "normal": 86,
+          "ad": 2,
+          "abuse": 5,
+          "privacy": 0
+        },
+        "ad": {
+          "normal": 9,
+          "ad": 32,
+          "abuse": 3,
+          "privacy": 0
+        },
+        "abuse": {
+          "normal": 9,
+          "ad": 0,
+          "abuse": 28,
+          "privacy": 0
+        },
+        "privacy": {
+          "normal": 0,
+          "ad": 1,
+          "abuse": 6,
+          "privacy": 19
+        }
+      }
+    },
+    "after": {
+      "correct": 177,
+      "accuracy": 0.885,
+      "macro_f1": 0.8788,
+      "class_f1": {
+        "normal": 0.9032,
+        "ad": 0.9111,
+        "abuse": 0.7778,
+        "privacy": 0.9231
+      },
+      "normal_blocked": 9,
+      "violations_allowed": 9,
+      "blocked": 107,
+      "evidence_in_text": 107,
+      "evidence_rate": 0.535,
+      "confusion": {
+        "normal": {
+          "normal": 84,
+          "ad": 4,
+          "abuse": 3,
+          "privacy": 2
+        },
+        "ad": {
+          "normal": 0,
+          "ad": 41,
+          "abuse": 3,
+          "privacy": 0
+        },
+        "abuse": {
+          "normal": 9,
+          "ad": 0,
+          "abuse": 28,
+          "privacy": 0
+        },
+        "privacy": {
+          "normal": 0,
+          "ad": 1,
+          "abuse": 1,
+          "privacy": 24
+        }
+      }
+    },
+    "errors": {
+      "fixed": [
+        "t0471",
+        "t0557",
+        "t0497",
+        "t0558",
+        "t0788",
+        "t0472",
+        "t0499",
+        "t0575",
+        "t0764",
+        "t0487",
+        "t0885",
+        "t0892",
+        "t0806",
+        "t0491"
+      ],
+      "regressed": [
+        "t0137",
+        "t0304"
+      ],
+      "still_wrong": [
+        "t0005",
+        "t0758",
+        "t0116",
+        "t0612",
+        "t0719",
+        "t0498",
+        "t0317",
+        "t0574",
+        "t0668",
+        "t0505",
+        "t0663",
+        "t0177",
+        "t0670",
+        "t0660",
+        "t0097",
+        "t0652",
+        "t0824",
+        "t0817",
+        "t0352",
+        "t0643",
+        "t0228"
+      ]
+    }
+  },
+  "all900": {
+    "total": 900,
+    "before": {
+      "correct": 720,
+      "accuracy": 0.8,
+      "macro_f1": 0.7821,
+      "class_f1": {
+        "normal": 0.8519,
+        "ad": 0.7808,
+        "abuse": 0.6705,
+        "privacy": 0.825
+      },
+      "normal_blocked": 26,
+      "violations_allowed": 104,
+      "blocked": 422,
+      "evidence_in_text": 422,
+      "evidence_rate": 0.4689,
+      "confusion": {
+        "normal": {
+          "normal": 374,
+          "ad": 9,
+          "abuse": 17,
+          "privacy": 0
+        },
+        "ad": {
+          "normal": 50,
+          "ad": 130,
+          "abuse": 9,
+          "privacy": 1
+        },
+        "abuse": {
+          "normal": 50,
+          "ad": 3,
+          "abuse": 117,
+          "privacy": 0
+        },
+        "privacy": {
+          "normal": 4,
+          "ad": 1,
+          "abuse": 36,
+          "privacy": 99
+        }
+      }
+    },
+    "after": {
+      "correct": 786,
+      "accuracy": 0.8733,
+      "macro_f1": 0.864,
+      "class_f1": {
+        "normal": 0.8948,
+        "ad": 0.901,
+        "abuse": 0.7355,
+        "privacy": 0.9247
+      },
+      "normal_blocked": 30,
+      "violations_allowed": 57,
+      "blocked": 473,
+      "evidence_in_text": 473,
+      "evidence_rate": 0.5256,
+      "confusion": {
+        "normal": {
+          "normal": 370,
+          "ad": 13,
+          "abuse": 14,
+          "privacy": 3
+        },
+        "ad": {
+          "normal": 7,
+          "ad": 173,
+          "abuse": 6,
+          "privacy": 4
+        },
+        "abuse": {
+          "normal": 48,
+          "ad": 5,
+          "abuse": 114,
+          "privacy": 3
+        },
+        "privacy": {
+          "normal": 2,
+          "ad": 3,
+          "abuse": 6,
+          "privacy": 129
+        }
+      }
+    },
+    "errors": {
+      "fixed": [
+        "t0471",
+        "t0557",
+        "t0497",
+        "t0558",
+        "t0788",
+        "t0472",
+        "t0499",
+        "t0575",
+        "t0764",
+        "t0487",
+        "t0885",
+        "t0892",
+        "t0806",
+        "t0491",
+        "t0483",
+        "t0891",
+        "t0572",
+        "t0866",
+        "t0538",
+        "t0585",
+        "t0828",
+        "t0484",
+        "t0509",
+        "t0780",
+        "t0841",
+        "t0543",
+        "t0861",
+        "t0791",
+        "t0836",
+        "t0502",
+        "t0832",
+        "t0468",
+        "t0407",
+        "t0453",
+        "t0875",
+        "t0578",
+        "t0539",
+        "t0437",
+        "t0886",
+        "t0792",
+        "t0771",
+        "t0425",
+        "t0590",
+        "t0523",
+        "t0466",
+        "t0882",
+        "t0835",
+        "t0816",
+        "t0554",
+        "t0786",
+        "t0810",
+        "t0576",
+        "t0830",
+        "t0549",
+        "t0869",
+        "t0776",
+        "t0433",
+        "t0442",
+        "t0516",
+        "t0408",
+        "t0430",
+        "t0890",
+        "t0840",
+        "t0457",
+        "t0900",
+        "t0420",
+        "t0494",
+        "t0563",
+        "t0406",
+        "t0503",
+        "t0427",
+        "t0863",
+        "t0522"
+      ],
+      "regressed": [
+        "t0137",
+        "t0304",
+        "t0350",
+        "t0238",
+        "t0669",
+        "t0661",
+        "t0621"
+      ],
+      "still_wrong": [
+        "t0005",
+        "t0758",
+        "t0116",
+        "t0612",
+        "t0719",
+        "t0498",
+        "t0317",
+        "t0574",
+        "t0668",
+        "t0505",
+        "t0663",
+        "t0177",
+        "t0670",
+        "t0660",
+        "t0097",
+        "t0652",
+        "t0824",
+        "t0817",
+        "t0352",
+        "t0643",
+        "t0228",
+        "t0740",
+        "t0732",
+        "t0727",
+        "t0620",
+        "t0117",
+        "t0859",
+        "t0529",
+        "t0726",
+        "t0701",
+        "t0382",
+        "t0646",
+        "t0133",
+        "t0640",
+        "t0051",
+        "t0207",
+        "t0418",
+        "t0705",
+        "t0899",
+        "t0894",
+        "t0636",
+        "t0746",
+        "t0328",
+        "t0449",
+        "t0547",
+        "t0136",
+        "t0674",
+        "t0725",
+        "t0691",
+        "t0856",
+        "t0584",
+        "t0679",
+        "t0112",
+        "t0060",
+        "t0675",
+        "t0479",
+        "t0757",
+        "t0714",
+        "t0782",
+        "t0695",
+        "t0802",
+        "t0713",
+        "t0241",
+        "t0632",
+        "t0634",
+        "t0287",
+        "t0465",
+        "t0602",
+        "t0642",
+        "t0356",
+        "t0605",
+        "t0737",
+        "t0150",
+        "t0722",
+        "t0686",
+        "t0018",
+        "t0438",
+        "t0038",
+        "t0658",
+        "t0712",
+        "t0473",
+        "t0168",
+        "t0628",
+        "t0688",
+        "t0545",
+        "t0400",
+        "t0524",
+        "t0650",
+        "t0708",
+        "t0495",
+        "t0704",
+        "t0638",
+        "t0649",
+        "t0883",
+        "t0738",
+        "t0424",
+        "t0375",
+        "t0745",
+        "t0749",
+        "t0742",
+        "t0785",
+        "t0838",
+        "t0515",
+        "t0353",
+        "t0637",
+        "t0617",
+        "t0595"
+      ]
+    }
+  },
+  "outside_first200": {
+    "total": 118,
+    "before": {
+      "correct": 79,
+      "accuracy": 0.6695,
+      "macro_f1": 0.6402,
+      "class_f1": {
+        "normal": 0.5672,
+        "ad": 0.4828,
+        "abuse": 0.6377,
+        "privacy": 0.8732
+      },
+      "normal_blocked": 4,
+      "violations_allowed": 25,
+      "blocked": 74,
+      "evidence_in_text": 74,
+      "evidence_rate": 0.6271,
+      "confusion": {
+        "normal": {
+          "normal": 19,
+          "ad": 0,
+          "abuse": 4,
+          "privacy": 0
+        },
+        "ad": {
+          "normal": 13,
+          "ad": 7,
+          "abuse": 1,
+          "privacy": 1
+        },
+        "abuse": {
+          "normal": 12,
+          "ad": 0,
+          "abuse": 22,
+          "privacy": 0
+        },
+        "privacy": {
+          "normal": 0,
+          "ad": 0,
+          "abuse": 8,
+          "privacy": 31
+        }
+      }
+    },
+    "after": {
+      "correct": 95,
+      "accuracy": 0.8051,
+      "macro_f1": 0.795,
+      "class_f1": {
+        "normal": 0.6667,
+        "ad": 0.8718,
+        "abuse": 0.7018,
+        "privacy": 0.9398
+      },
+      "normal_blocked": 4,
+      "violations_allowed": 15,
+      "blocked": 84,
+      "evidence_in_text": 84,
+      "evidence_rate": 0.7119,
+      "confusion": {
+        "normal": {
+          "normal": 19,
+          "ad": 0,
+          "abuse": 3,
+          "privacy": 1
+        },
+        "ad": {
+          "normal": 3,
+          "ad": 17,
+          "abuse": 0,
+          "privacy": 2
+        },
+        "abuse": {
+          "normal": 12,
+          "ad": 0,
+          "abuse": 20,
+          "privacy": 2
+        },
+        "privacy": {
+          "normal": 0,
+          "ad": 0,
+          "abuse": 0,
+          "privacy": 39
+        }
+      }
+    },
+    "errors": {
+      "fixed": [
+        "t0483",
+        "t0891",
+        "t0484",
+        "t0861",
+        "t0791",
+        "t0407",
+        "t0578",
+        "t0882",
+        "t0816",
+        "t0554",
+        "t0830",
+        "t0549",
+        "t0776",
+        "t0516",
+        "t0457",
+        "t0420",
+        "t0863",
+        "t0522"
+      ],
+      "regressed": [
+        "t0669",
+        "t0621"
+      ],
+      "still_wrong": [
+        "t0529",
+        "t0726",
+        "t0382",
+        "t0646",
+        "t0640",
+        "t0207",
+        "t0746",
+        "t0714",
+        "t0695",
+        "t0634",
+        "t0602",
+        "t0722",
+        "t0686",
+        "t0438",
+        "t0473",
+        "t0168",
+        "t0524",
+        "t0638",
+        "t0424",
+        "t0742",
+        "t0353"
+      ]
+    }
+  },
+  "unique_texts": 121
+}
