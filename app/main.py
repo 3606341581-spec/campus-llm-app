@@ -6,6 +6,7 @@
 import os
 import sys
 import time
+from threading import Lock
 from typing import Annotated
 
 import numpy as np
@@ -35,10 +36,21 @@ app.mount("/static", StaticFiles(directory=os.path.join(BASE, "app", "static")),
 ENGINE = {"rec": None, "llm": llm_client.LLMClient(), "cache": {}, "audit": []}
 
 
+POOL_LOCK = Lock()
+ITEMS = {it["item_id"]: it for it in DATA["items"]}
+ACTIONS = {"click": "点击", "collect": "收藏"}
+HISTORY = {}
+for row in DATA["inter"]:
+    if str(row["is_noise"]) == "0" and row["action"] in ACTIONS:
+        HISTORY.setdefault(row["user_id"], {})[row["item_id"]] = row["action"]
+
+
 @app.on_event("startup")
 def _warm():
     t0 = time.time()
     ENGINE["rec"] = RC.ItemKNN(topk=30).fit(R)
+    # 单位矩阵逐行取出模型实际保留的邻居权重，避免重复实现 topk 筛选。
+    ENGINE["weights"] = ENGINE["rec"].score(np.eye(N_I, dtype=R.dtype))
     ENGINE["warm_sec"] = round(time.time() - t0, 2)
 
 
@@ -58,6 +70,7 @@ class LoginRequest(BaseModel):
 
 class PublishRequest(BaseModel):
     text: StrictStr
+    user_id: StrictStr | None = None
 
 
 @app.exception_handler(RequestValidationError)
@@ -93,6 +106,7 @@ def login(body: LoginRequest):
 @app.post("/api/publish")
 def publish(body: PublishRequest):
     """发布内容: 先过审核, 通过后才进入推荐池。"""
+    author = require_user(body.user_id) if body.user_id is not None else None
     text = body.text.strip()
     if len(text) < 4:
         raise HTTPException(400, "text too short")
@@ -100,8 +114,42 @@ def publish(body: PublishRequest):
         res, source = ENGINE["llm"].moderate_with_source(text)
     except llm_client.ModerationUnavailable as exc:
         raise HTTPException(503, "审核暂不可用，请稍后重试") from exc
-    ENGINE["audit"].append({"text": text, "source": source, **res})
-    return {"audit": res, "source": source, "published": res["label"] == "normal"}
+    post_id = None
+    with POOL_LOCK:
+        if res["label"] == "normal":
+            posts = ENGINE.get("posts", ())
+            post_id = f"p{len(posts) + 1:04d}"
+            ENGINE["posts"] = posts + ((post_id, author, text),)
+            ENGINE["cache"].clear()
+        ENGINE["audit"].append({"text": text, "source": source, **res})
+    return {"audit": res, "source": source, "published": post_id is not None,
+            "post_id": post_id}
+
+
+def explain_item(uid, item, j):
+    history = HISTORY.get(uid, {})
+    weights = ENGINE["weights"][:, j]
+    for h in np.argsort(weights)[::-1]:
+        if weights[h] <= 0:
+            break
+        ref = f"i{h + 1:04d}"
+        if ref not in history:
+            continue
+        action = history[ref]
+        verb = ACTIONS[action]
+        fact = f"你曾{verb}《{ITEMS[ref]['title']}》"
+        choices = (f"{fact}，这两条内容的互动用户有重合。",
+                   f"这条内容和你{verb}过的《{ITEMS[ref]['title']}》有共同的互动用户。")
+        client = ENGINE["llm"]
+        reason = choices[0]
+        if client.backend != "mock" and not client.cooling_down:
+            prompt = "只选以下一句原样输出，不能添加事实。" + " 或 ".join(choices)
+            reply = client.explain(uid, item["title"], prompt)
+            if reply in choices:
+                reason = reply
+        return reason, {"type": "item_knn", "history_id": ref, "action": action,
+                        "similarity": round(float(weights[h]), 6)}
+    return "你的互动记录中还没有这条内容。", {"type": "unseen"}
 
 
 @app.get("/api/recommend")
@@ -109,23 +157,31 @@ def recommend(user_id: str, k: Annotated[int, Query(ge=1, le=N_I)] = 10):
     """给指定用户返回 Top-K 推荐, 并附可核验的理由。"""
     user_id = require_user(user_id)
     ck = f"{user_id}:{k}"
-    if ck in ENGINE["cache"]:
-        return JSONResponse(ENGINE["cache"][ck])
+    with POOL_LOCK:
+        if ck in ENGINE["cache"]:
+            return JSONResponse(ENGINE["cache"][ck])
+        posts = ENGINE.get("posts", ())
+    latest = next((p for p in reversed(posts) if p[1] != user_id), None)
+    limit = k - int(latest is not None)
     i = int(user_id[1:]) - 1
-    S = ENGINE["rec"].score(R)
-    # 过滤掉该用户已经交互过的内容, 只保留未读候选
-    cand = [j for j in np.argsort(S[i])[::-1] if R[i, j] == 0][:k]
-    items = {it["item_id"]: it for it in DATA["items"]}
+    scores = ENGINE["rec"].score(R)[i]
+    cand = [j for j in np.argsort(scores)[::-1] if R[i, j] == 0][:limit]
     out = []
     for j in cand:
-        it = items[f"i{j + 1:04d}"]
-        reason = f"与你关注方向相近的《{it['category']}》内容"
+        it = ITEMS[f"i{j + 1:04d}"]
+        reason, basis = explain_item(user_id, it, j)
         out.append({"item_id": it["item_id"], "title": it["title"],
-                    "category": it["category"], "score": round(float(S[i, j]), 4),
-                    "reason": ENGINE["llm"].explain(user_id, it["title"], reason)})
-    # 网络故障时的临时理由不写入长期缓存，恢复后可重新生成。
-    if not ENGINE["llm"].cooling_down:
-        ENGINE["cache"][ck] = out
+                    "category": it["category"], "score": round(float(scores[j]), 4),
+                    "reason": reason, "basis": basis})
+    if latest:
+        post_id, _, title = latest
+        out.append({"item_id": post_id, "title": title, "category": "社群新帖",
+                    "score": None, "reason": "这条新帖已通过审核，按发布时间展示。",
+                    "basis": {"type": "recent"}})
+    # 生成解释期间可能有新帖发布，旧快照不得回填缓存。
+    with POOL_LOCK:
+        if not ENGINE["llm"].cooling_down and ENGINE.get("posts", ()) is posts:
+            ENGINE["cache"][ck] = out
     return JSONResponse(out)
 
 
@@ -136,7 +192,7 @@ def audit(limit: Annotated[int, Query(ge=1, le=MAX_AUDIT_LIMIT)] = 20):
 
 @app.get("/api/stats")
 def stats():
-    return {"users": N_U, "items": N_I, "interactions": len(DATA["inter"]),
+    return {"posts": len(ENGINE.get("posts", ())), "users": N_U, "items": N_I, "interactions": len(DATA["inter"]),
             "llm_backend": ENGINE["llm"].backend, "llm_model": ENGINE["llm"].model,
             "llm_cooldown": ENGINE["llm"].cooling_down,
             "warm_sec": ENGINE.get("warm_sec"), "cache_size": len(ENGINE["cache"])}
