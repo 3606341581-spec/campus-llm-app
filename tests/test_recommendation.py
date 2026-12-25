@@ -82,3 +82,22 @@ class RecommendationTests(unittest.TestCase):
             self.publish("今晚图书馆自习", "u9999")
         self.assertEqual(error.exception.status_code, 404)
         self.assertEqual(main.audit(), [])
+
+
+    def test_explanation_source_and_untrusted_model_reply(self):
+        self.assertEqual(self.feed(k=1)[0]["basis"]["source"], "history")
+        client = main.llm_client.LLMClient(backend="local")
+        with patch.dict(main.ENGINE, llm=client, cache={}), patch.object(
+                client, "explain", return_value="你关注了这个作者") as explain:
+            item = self.feed(k=1)[0]
+            self.assertEqual(item["basis"]["source"], "fallback")
+            self.assertNotIn("关注", item["reason"])
+            explain.return_value = item["reason"]
+            self.assertEqual(self.feed(k=2)[0]["basis"]["source"], "model")
+
+    def test_audit_references_only_approved_posts(self):
+        result = self.publish("周末一起去图书馆")
+        self.publish("代写论文加微信")
+        self.assertIsNotNone(result["post_id"])
+        self.assertEqual(main.audit()[0]["post_id"], result["post_id"])
+        self.assertIsNone(main.audit()[1]["post_id"])
