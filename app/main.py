@@ -121,7 +121,7 @@ def publish(body: PublishRequest):
             post_id = f"p{len(posts) + 1:04d}"
             ENGINE["posts"] = posts + ((post_id, author, text),)
             ENGINE["cache"].clear()
-        ENGINE["audit"].append({"text": text, "source": source, **res})
+        ENGINE["audit"].append({"text": text, "source": source, "post_id": post_id, **res})
     return {"audit": res, "source": source, "published": post_id is not None,
             "post_id": post_id}
 
@@ -142,13 +142,15 @@ def explain_item(uid, item, j):
                    f"这条内容和你{verb}过的《{ITEMS[ref]['title']}》有共同的互动用户。")
         client = ENGINE["llm"]
         reason = choices[0]
+        origin = "history" if client.backend == "mock" else "fallback"
         if client.backend != "mock" and not client.cooling_down:
             prompt = "只选以下一句原样输出，不能添加事实。" + " 或 ".join(choices)
             reply = client.explain(uid, item["title"], prompt)
-            if reply in choices:
+            if reply in choices and not client.cooling_down:
                 reason = reply
+                origin = "model"
         return reason, {"type": "item_knn", "history_id": ref, "action": action,
-                        "similarity": round(float(weights[h]), 6)}
+                        "source": origin, "similarity": round(float(weights[h]), 6)}
     return "你的互动记录中还没有这条内容。", {"type": "unseen"}
 
 
