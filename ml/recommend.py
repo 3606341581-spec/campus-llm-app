@@ -28,17 +28,34 @@ class ItemKNN:
         norm = np.sqrt((R ** 2).sum(axis=0))
         self.S_ = num / (norm[:, None] * norm[None, :] + 1e-9)
         np.fill_diagonal(self.S_, 0.0)
+        self._prepare_neighbors()
         return self
 
-    def score(self, R):
+    def _prepare_neighbors(self):
+        # Sort once per fit, preserving the original tie order and raw S_.
         S = self.S_.copy()
-        for j in range(S.shape[0]):
-            if self.topk < S.shape[0]:
-                keep = np.argsort(S[j])[::-1][:self.topk]
-                mask = np.zeros(S.shape[0], dtype=bool)
-                mask[keep] = True
-                S[j, ~mask] = 0.0
-        return R @ S
+        if self.topk < S.shape[0]:
+            for row in S:
+                order = np.argsort(row)[::-1]
+                row[order[self.topk:]] = 0.0
+        self._neighbors = S
+        self._prepared_topk = self.topk
+
+    def score(self, R):
+        if self.topk != self._prepared_topk:
+            self._prepare_neighbors()
+        return R @ self._neighbors
+
+    def score_batch(self, R, user_indices):
+        """Return one score row per zero-based user index, in request order."""
+        ids = np.asarray(user_indices)
+        if ids.ndim != 1 or (ids.size and ids.dtype.kind not in "iu"):
+            raise ValueError("expected a one-dimensional list of integer indices")
+        if not ids.size:
+            return self.score(R[:0])
+        if ids.min() < 0 or ids.max() >= len(R):
+            raise IndexError("user index out of range")
+        return self.score(R[ids])
 
 
 class MF:
