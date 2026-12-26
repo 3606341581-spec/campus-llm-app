@@ -101,3 +101,42 @@ class RecommendationTests(unittest.TestCase):
         self.assertIsNotNone(result["post_id"])
         self.assertEqual(main.audit()[0]["post_id"], result["post_id"])
         self.assertIsNone(main.audit()[1]["post_id"])
+
+    def test_batch_ranking_and_no_rescoring(self):
+        model = main.ENGINE["rec"]
+        reference = model.score(main.R)
+        np.testing.assert_array_equal(reference, main.ENGINE["scores"])
+        with patch.object(model, "score", side_effect=AssertionError("重新打分")):
+            for i, row in enumerate(reference):
+                uid = f"u{i+1:04d}"
+                ids = [f"i{j+1:04d}" for j in np.argsort(row)[::-1] if not main.R[i, j]]
+                self.assertEqual([x["item_id"] for x in self.feed(uid)], ids[:10])
+            self.publish("今天晚上图书馆自习")
+            self.assertEqual(self.feed()[-1]["basis"]["type"], "recent")
+
+    def test_lru_and_response_encoding(self):
+        with patch.object(main, "CACHE_LIMIT", 2):
+            first = main.recommend("u0218", 5)
+            self.feed(k=10)
+            cached = main.recommend("u0218", 5)
+            self.assertEqual(first.body, cached.body)
+            self.assertEqual(first.headers, cached.headers)
+            self.feed(k=20)
+            self.assertEqual(list(main.ENGINE["cache"]), ["u0218:5", "u0218:20"])
+            stats = main.stats()
+            self.assertEqual((stats["hits"], stats["misses"], stats["evictions"]), (1, 3, 1))
+
+    def test_oversize_bypasses_cache(self):
+        with patch.object(main, "MAX_CACHE_BYTES", 10):
+            self.assertEqual(len(self.feed()), 10)
+            self.assertEqual(main.stats()["cache_size"], 0)
+
+    def test_retry_after_unverified_explanation(self):
+        client = main.llm_client.LLMClient(backend="local")
+        with patch.dict(main.ENGINE, llm=client), patch.object(
+                client, "explain", return_value="没有依据的解释") as explain:
+            item = self.feed(k=1)[0]
+            self.assertEqual(main.stats()["cache_size"], 0)
+            explain.return_value = item["reason"]
+            self.assertEqual(self.feed(k=1)[0]["basis"]["source"], "model")
+            self.assertEqual(main.stats()["cache_size"], 1)
