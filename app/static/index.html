@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>校园社群推荐与审核平台</title>
 <style>
 *{box-sizing:border-box}
@@ -52,13 +52,47 @@ textarea{resize:vertical;min-height:150px}
 #feedback:not(:empty),#error:not(:empty){margin-top:18px;padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ok{background:#e5f4ec;color:#075a48}
 [hidden]{display:none!important}
+button,select{touch-action:manipulation}
+button,select,input{min-height:44px}
+input,textarea,select{font-size:16px}
+.bar,main{padding-inline:max(env(safe-area-inset-left),env(safe-area-inset-right))}
+main{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.hero,.row>*,.tools>*,.cards>*{min-width:0;overflow-wrap:anywhere}
+#stat{display:flex;flex-wrap:wrap;gap:4px 18px}
+#stat span{white-space:nowrap}
+#feedback,#error{scroll-margin-block:125px 16px}
 @media(max-width:740px){
-.cards{grid-template-columns:1fr}
-nav{order:3;width:100%}nav button{flex:1;padding:9px 4px}
-.hero{padding:20px}.hero div{max-width:100%}.hero svg{opacity:.14}
-main{padding-top:16px}.brand{font-size:16px}.head{margin-top:18px}
-article,form.panel{padding:16px}.tools{gap:7px}
+  html{scroll-padding-top:112px}
+  header{position:sticky;top:0;z-index:2;padding-top:env(safe-area-inset-top)}
+  .bar{padding-block:6px;gap:4px}
+  .brand{font-size:16px;gap:7px}
+  .brand svg{width:32px;height:32px;border-radius:9px}
+  #who{padding:6px 10px;font-size:14px}
+  nav{order:3;width:100%;background:#f1f5f2;border-radius:10px}
+  nav button{flex:1;padding:7px 2px;background:transparent;font-size:14px}
+  .hero{padding:16px 18px;border-radius:14px}
+  .hero div{max-width:100%}
+  .hero svg{opacity:.16}
+  .hero p{margin-top:8px;font-size:13px}
+  #stat{display:grid;grid-template-columns:1fr 1fr;gap:1px 8px}
+  body.in-app .hero{display:none}
+  main{padding-top:14px}
+  .head,.panel{margin:0 0 14px}
+  h1{font-size:20px}h2{font-size:19px}
+  .cards{grid-template-columns:minmax(0,1fr);gap:12px}
+  article,form.panel{padding:16px;border-radius:13px}
+  article h3{font-size:17px;margin-top:8px}
+  .meta{padding-top:9px;margin-top:10px}
+  .tools,.row{gap:8px}
+  #feed .tools,#login .tools{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #feed .tools{grid-template-columns:1fr 1.2fr 1.2fr}
+  .tools button,.tools select{padding:8px 3px}
+  textarea{min-height:128px;max-height:40dvh}
+  #audit .head{display:grid;grid-template-columns:1fr auto}
+  #audit .head p{font-size:13px}
+  #reload{padding-inline:10px}
 }
+@media(max-height:500px){header{position:static}html{scroll-padding-top:0}}
 </style>
 </head>
 <body>
@@ -86,7 +120,7 @@ article,form.panel{padding:16px}.tools{gap:7px}
 <form class="panel" id="login">
 <h2>进入社群</h2>
 <p class="muted">选择一个演示身份。切换用户后，推荐内容会随之更新。</p>
-<label>用户编号<input id="uid" value="u0218" required autocomplete="off"></label>
+<label>用户编号<input id="uid" value="u0218" autocapitalize="none" spellcheck="false" required autocomplete="off"></label>
 <div class="tools"><button class="primary">进入社群</button><button type="button" id="example">试试 u0001</button></div>
 <div id="error" class="bad" role="alert"></div>
 </form>
@@ -101,7 +135,7 @@ article,form.panel{padding:16px}.tools{gap:7px}
 <form class="panel" id="publish">
 <h2>发布内容</h2><p class="muted">通过审核的帖子会进入其他用户的推荐池。请勿填写真实个人信息。</p>
 <label id="author" for="txt"></label>
-<textarea id="txt" placeholder="今晚七点图书馆自习，有人一起吗？" required></textarea>
+<textarea id="txt" aria-describedby="count" placeholder="今晚七点图书馆自习，有人一起吗？" required></textarea>
 <div class="row"><small id="count">至少 4 个字符</small><button class="primary">提交审核</button></div>
 <div role="status" id="feedback"></div>
 </form>
@@ -139,7 +173,7 @@ function message(id, text) {
 async function stats() {
   try {
     const s = await api('stats');
-    $('stat').textContent = [s.users+' 位用户',s.items+' 条原始内容',s.posts+' 条新帖',s.interactions+' 次互动'].join('  ·  ');
+    $('stat').replaceChildren(...[s.users+' 位用户',s.items+' 条原始内容',s.posts+' 条新帖',s.interactions+' 次互动'].map(t=>node('span',t)));
     $('mode').textContent = s.llm_backend==='mock' ? '离线规则审核' : s.llm_cooldown ? '模型暂不可用 · 离线审核' : '配置模型 '+s.llm_model;
   } catch { $('mode').textContent='服务暂不可用'; $('stat').textContent='请检查后端是否已启动。'; }
 }
@@ -154,9 +188,11 @@ function show(view) {
     el.classList.toggle('active', el.dataset.view === view);
     el.setAttribute('aria-pressed', String(el.dataset.view === view));
   });
+  document.body.classList.toggle('in-app',view!=='identity');
+  window.scrollTo(0,0);
   if (view === 'feed') refresh();
   if (view === 'audit') logs();
-  if (view === 'identity') $('uid').focus();
+  if (view === 'identity' && matchMedia('(min-width:741px)').matches) $('uid').focus();
 }
 function lock(value) {
   busy = value;
