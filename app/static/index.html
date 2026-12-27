@@ -93,6 +93,11 @@ main{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
   #reload{padding-inline:10px}
 }
 @media(max-height:500px){header{position:static}html{scroll-padding-top:0}}
+.filters{margin-bottom:14px}
+.filters button{font-size:14px;padding:6px 12px}
+.filters [aria-pressed=true]{background:#153f40;color:white;border-color:#153f40}
+article .fold{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.expand{color:var(--teal);padding:5px 0;border:0;font-size:14px}
 </style>
 </head>
 <body>
@@ -142,6 +147,11 @@ main{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
 </section>
 <section id="audit" hidden>
 <div class="row head"><div><h2>审核记录</h2><p class="muted">当前服务最近 15 条记录，包含所有演示用户。</p></div><button id="reload">刷新记录</button></div>
+<div class="tools filters" role="group" aria-label="筛选审核记录">
+<button data-filter="all" aria-pressed="true">全部</button>
+<button data-filter="ok" aria-pressed="false">已发布</button>
+<button data-filter="bad" aria-pressed="false">已拦截</button>
+</div>
 <div id="logs" class="cards" aria-live="polite"></div>
 </section>
 </main>
@@ -224,7 +234,20 @@ function card(tag, info, title, reason, detail, style='') {
   const el=node('article','',style==='new'?'new':'');
   const row=node('div','','row');
   row.append(node('span',tag,'tag '+style),node('small',info));
-  el.append(row,node('h3',title),node('p',reason),node('div',detail,'meta'));
+  const heading=node('h3',title);
+  el.append(row,heading);
+  if (Array.from(title).length>72 || title.split('\n').length>3) {
+    const toggle=node('button','展开全文','expand');
+    heading.classList.add('fold');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.onclick=()=>{
+      const folded=heading.classList.toggle('fold');
+      toggle.textContent=folded?'展开全文':'收起全文';
+      toggle.setAttribute('aria-expanded',String(!folded));
+    };
+    el.append(toggle);
+  }
+  el.append(node('p',reason),node('div',detail,'meta'));
   return el;
 }
 function recommendation(x) {
@@ -258,7 +281,7 @@ $('publish').onsubmit=async e=>{
   if (busy || !user) return;
   const text=$('txt').value.trim(), box=$('feedback');
   box.className='bad';
-  if (Array.from(text).length<4) { box.textContent='内容太短，请至少输入 4 个字符。'; return; }
+  if (Array.from(text).length<4) { box.textContent='内容太短，请至少输入 4 个字符。'; box.scrollIntoView({block:'nearest'}); return; }
   lock(true);
   box.className='muted';
   box.textContent='正在审核，请稍候…';
@@ -268,18 +291,32 @@ $('publish').onsubmit=async e=>{
     box.textContent=(r.published?'已进入推荐池 '+r.post_id:'已拦截，请修改后重试')+'\n'+verdict(r.audit)+' · '+sources[r.source];
     if (r.published) { $('txt').value=''; $('txt').oninput(); drafts.delete(user); }
   } catch(err) { box.className='bad'; box.textContent=err.message; }
-  finally { lock(false); stats(); }
+  finally { lock(false); stats(); box.scrollIntoView({block:'nearest'}); }
 };
+let records=null, filter='all';
+function renderLogs() {
+  if (!records) return;
+  const list=records.filter(a=>filter==='all'||(a.post_id?'ok':'bad')===filter);
+  if (!list.length) return message('logs',records.length?'最近的记录中没有这一类。':'还没有审核记录。发布一条内容后再来查看。');
+  $('logs').replaceChildren(...list.map(a=>card(
+    a.post_id?'已发布 '+a.post_id:'已拦截',sources[a.source],a.text,verdict(a),
+    a.post_id?'已进入推荐池':'未进入推荐池',a.post_id?'':'bad')));
+}
+const filters=document.querySelectorAll('[data-filter]');
+filters.forEach(btn=>btn.onclick=()=>{
+  filter=btn.dataset.filter;
+  filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  renderLogs();
+});
 async function logs() {
+  records=null;
   const version=++logVersion;
   message('logs','正在加载审核记录…');
   try {
     const list=await api('audit?limit=15');
     if(version!==logVersion) return;
-    if(!list.length) return message('logs','还没有审核记录。发布一条内容后再来查看。');
-    $('logs').replaceChildren(...list.reverse().map(a=>card(
-      a.post_id?'已发布 '+a.post_id:'已拦截',sources[a.source],a.text,verdict(a),
-      a.post_id?'已进入推荐池':'未进入推荐池',a.post_id?'':'bad')));
+    records=list.reverse();
+    renderLogs();
   } catch(err) { if(version===logVersion) message('logs',err.message); }
 }
 $('reload').onclick=logs;
