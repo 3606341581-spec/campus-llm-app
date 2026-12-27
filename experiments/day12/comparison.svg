@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+<rect width="1280" height="650" fill="#f5f8fc"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="42" y="56" font-size="33" fill="#193552" text-anchor="start">推荐效果  /  准确性、多样性与新颖性</text>
+<text x="42" y="99" font-size="18" fill="#193552" text-anchor="start">五次划分的平均值    ·    320 名用户    ·    每人推荐 10 条    ·    每列从零开始，刻度不同</text>
+<text x="1230" y="55" font-size="20" fill="#00776e" text-anchor="end">DAY 12</text>
+<rect x="36" y="135" width="1208" height="400" rx="16" fill="white"/>
+<text x="228" y="184" font-size="19" fill="#193552" text-anchor="start">P@10</text>
+<text x="55" y="243" font-size="19" fill="#193552" text-anchor="start">ItemKNN</text>
+<rect x="228" y="228" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="228" y="228" width="135.64" height="18" rx="4" fill="#3361b4"/>
+<text x="460" y="243" font-size="17" fill="#193552" text-anchor="end">21.19%</text>
+<text x="55" y="305" font-size="19" fill="#193552" text-anchor="start">ItemKNN 重排</text>
+<rect x="228" y="290" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="228" y="290" width="124.56" height="18" rx="4" fill="#007c71"/>
+<text x="460" y="305" font-size="17" fill="#193552" text-anchor="end">19.46%</text>
+<text x="55" y="367" font-size="19" fill="#193552" text-anchor="start">MF</text>
+<rect x="228" y="352" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="228" y="352" width="112.32" height="18" rx="4" fill="#76889c"/>
+<text x="460" y="367" font-size="17" fill="#193552" text-anchor="end">17.55%</text>
+<text x="55" y="429" font-size="19" fill="#193552" text-anchor="start">SocialMF</text>
+<rect x="228" y="414" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="228" y="414" width="122.04" height="18" rx="4" fill="#76889c"/>
+<text x="460" y="429" font-size="17" fill="#193552" text-anchor="end">19.07%</text>
+<text x="55" y="491" font-size="19" fill="#193552" text-anchor="start">全站热门</text>
+<rect x="228" y="476" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="228" y="476" width="81.00" height="18" rx="4" fill="#76889c"/>
+<text x="460" y="491" font-size="17" fill="#193552" text-anchor="end">12.66%</text>
+<text x="481" y="184" font-size="19" fill="#193552" text-anchor="start">每份列表的类别数</text>
+<rect x="481" y="228" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="481" y="228" width="85.38" height="18" rx="4" fill="#3361b4"/>
+<text x="713" y="243" font-size="17" fill="#193552" text-anchor="end">2.668</text>
+<rect x="481" y="290" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="481" y="290" width="98.82" height="18" rx="4" fill="#007c71"/>
+<text x="713" y="305" font-size="17" fill="#193552" text-anchor="end">3.088</text>
+<rect x="481" y="352" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="481" y="352" width="110.88" height="18" rx="4" fill="#76889c"/>
+<text x="713" y="367" font-size="17" fill="#193552" text-anchor="end">3.465</text>
+<rect x="481" y="414" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="481" y="414" width="103.82" height="18" rx="4" fill="#76889c"/>
+<text x="713" y="429" font-size="17" fill="#193552" text-anchor="end">3.244</text>
+<rect x="481" y="476" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="481" y="476" width="94.46" height="18" rx="4" fill="#76889c"/>
+<text x="713" y="491" font-size="17" fill="#193552" text-anchor="end">2.952</text>
+<text x="734" y="184" font-size="19" fill="#193552" text-anchor="start">异类帖子对占比</text>
+<rect x="734" y="228" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="734" y="228" width="91.13" height="18" rx="4" fill="#3361b4"/>
+<text x="966" y="243" font-size="17" fill="#193552" text-anchor="end">56.96%</text>
+<rect x="734" y="290" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="734" y="290" width="106.14" height="18" rx="4" fill="#007c71"/>
+<text x="966" y="305" font-size="17" fill="#193552" text-anchor="end">66.34%</text>
+<rect x="734" y="352" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="734" y="352" width="109.97" height="18" rx="4" fill="#76889c"/>
+<text x="966" y="367" font-size="17" fill="#193552" text-anchor="end">68.73%</text>
+<rect x="734" y="414" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="734" y="414" width="106.20" height="18" rx="4" fill="#76889c"/>
+<text x="966" y="429" font-size="17" fill="#193552" text-anchor="end">66.38%</text>
+<rect x="734" y="476" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="734" y="476" width="104.65" height="18" rx="4" fill="#76889c"/>
+<text x="966" y="491" font-size="17" fill="#193552" text-anchor="end">65.40%</text>
+<text x="987" y="184" font-size="19" fill="#193552" text-anchor="start">新颖性（比特）</text>
+<rect x="987" y="228" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="987" y="228" width="133.40" height="18" rx="4" fill="#3361b4"/>
+<text x="1219" y="243" font-size="17" fill="#193552" text-anchor="end">2.084</text>
+<rect x="987" y="290" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="987" y="290" width="135.29" height="18" rx="4" fill="#007c71"/>
+<text x="1219" y="305" font-size="17" fill="#193552" text-anchor="end">2.114</text>
+<rect x="987" y="352" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="987" y="352" width="138.29" height="18" rx="4" fill="#76889c"/>
+<text x="1219" y="367" font-size="17" fill="#193552" text-anchor="end">2.161</text>
+<rect x="987" y="414" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="987" y="414" width="137.99" height="18" rx="4" fill="#76889c"/>
+<text x="1219" y="429" font-size="17" fill="#193552" text-anchor="end">2.156</text>
+<rect x="987" y="476" width="160.00" height="18" rx="4" fill="#ebeff5"/>
+<rect x="987" y="476" width="118.81" height="18" rx="4" fill="#76889c"/>
+<text x="1219" y="491" font-size="17" fill="#193552" text-anchor="end">1.856</text>
+<text x="44" y="594" font-size="21" fill="#006958" text-anchor="start">重排后每份列表平均多 0.42 类，异类帖子对占比提高 9.38 个百分点，P@10 下降 1.73 个百分点。</text>
+</g></svg>
