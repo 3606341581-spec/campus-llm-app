@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+<rect width="1280" height="650" fill="#f5f8fc"/>
+<g font-family="Microsoft YaHei, sans-serif">
+<text x="46" y="58" fill="#16334a" font-size="34" text-anchor="start">K-Means  /  分组数量与收敛过程</text>
+<text x="46" y="98" fill="#16334a" font-size="19" text-anchor="start">320 位用户 · 60 条帖子 · 每位用户的交互向量按 L2 范数归一化</text>
+<text x="1220" y="55" fill="#00776e" font-size="20" text-anchor="end">DAY 07</text>
+<rect x="40" y="130" width="590" height="445" rx="14" fill="white"/>
+<rect x="650" y="130" width="590" height="445" rx="14" fill="white"/>
+<text x="68" y="178" fill="#16334a" font-size="24" text-anchor="start">平均轮廓系数</text>
+<text x="68" y="211" fill="#16334a" font-size="17" text-anchor="start">每个 k 取五次均值，迭代上限 15 轮</text>
+<text x="678" y="178" fill="#16334a" font-size="24" text-anchor="start">簇内平方和（SSE）</text>
+<text x="678" y="211" fill="#16334a" font-size="17" text-anchor="start">k = 2，随机种子 7，仅绘制实际更新</text>
+<path d="M114 506 L605 506" stroke="#cedae5" stroke-width="1"/>
+<path d="M730 506 L1200 506" stroke="#cedae5" stroke-width="1"/>
+<text x="104" y="511" fill="#16334a" font-size="15" text-anchor="end">0.00</text>
+<text x="719" y="511" fill="#16334a" font-size="15" text-anchor="end">200</text>
+<path d="M114 443 L605 443" stroke="#cedae5" stroke-width="1"/>
+<path d="M730 443 L1200 443" stroke="#cedae5" stroke-width="1"/>
+<text x="104" y="448" fill="#16334a" font-size="15" text-anchor="end">0.04</text>
+<text x="719" y="448" fill="#16334a" font-size="15" text-anchor="end">210</text>
+<path d="M114 380 L605 380" stroke="#cedae5" stroke-width="1"/>
+<path d="M730 380 L1200 380" stroke="#cedae5" stroke-width="1"/>
+<text x="104" y="385" fill="#16334a" font-size="15" text-anchor="end">0.08</text>
+<text x="719" y="385" fill="#16334a" font-size="15" text-anchor="end">220</text>
+<path d="M114 317 L605 317" stroke="#cedae5" stroke-width="1"/>
+<path d="M730 317 L1200 317" stroke="#cedae5" stroke-width="1"/>
+<text x="104" y="322" fill="#16334a" font-size="15" text-anchor="end">0.12</text>
+<text x="719" y="322" fill="#16334a" font-size="15" text-anchor="end">230</text>
+<path d="M114 254 L605 254" stroke="#cedae5" stroke-width="1"/>
+<path d="M730 254 L1200 254" stroke="#cedae5" stroke-width="1"/>
+<text x="104" y="259" fill="#16334a" font-size="15" text-anchor="end">0.16</text>
+<text x="719" y="259" fill="#16334a" font-size="15" text-anchor="end">240</text>
+<rect x="128" y="280.32860777427754" width="44" height="225.67139222572246" fill="#00776e" rx="4"/>
+<text x="150" y="271.32860777427754" fill="#16334a" font-size="15" text-anchor="middle">0.143</text>
+<text x="150" y="536" fill="#16334a" font-size="16" text-anchor="middle">k=2</text>
+<rect x="198" y="329.7613573326377" width="44" height="176.23864266736229" fill="#7189bc" rx="4"/>
+<text x="220" y="320.7613573326377" fill="#16334a" font-size="15" text-anchor="middle">0.112</text>
+<text x="220" y="536" fill="#16334a" font-size="16" text-anchor="middle">k=3</text>
+<rect x="268" y="394.1312320259342" width="44" height="111.8687679740658" fill="#7189bc" rx="4"/>
+<text x="290" y="385.1312320259342" fill="#16334a" font-size="15" text-anchor="middle">0.071</text>
+<text x="290" y="536" fill="#16334a" font-size="16" text-anchor="middle">k=4</text>
+<rect x="338" y="371.7440850771753" width="44" height="134.25591492282467" fill="#7189bc" rx="4"/>
+<text x="360" y="362.7440850771753" fill="#16334a" font-size="15" text-anchor="middle">0.085</text>
+<text x="360" y="536" fill="#16334a" font-size="16" text-anchor="middle">k=5</text>
+<rect x="408" y="382.42228962586796" width="44" height="123.57771037413204" fill="#7189bc" rx="4"/>
+<text x="430" y="373.42228962586796" fill="#16334a" font-size="15" text-anchor="middle">0.078</text>
+<text x="430" y="536" fill="#16334a" font-size="16" text-anchor="middle">k=6</text>
+<rect x="478" y="404.100065942549" width="44" height="101.89993405745099" fill="#7189bc" rx="4"/>
+<text x="500" y="395.100065942549" fill="#16334a" font-size="15" text-anchor="middle">0.065</text>
+<text x="500" y="536" fill="#16334a" font-size="16" text-anchor="middle">k=7</text>
+<rect x="548" y="404.0474599423877" width="44" height="101.95254005761228" fill="#7189bc" rx="4"/>
+<text x="570" y="395.0474599423877" fill="#16334a" font-size="15" text-anchor="middle">0.065</text>
+<text x="570" y="536" fill="#16334a" font-size="16" text-anchor="middle">k=8</text>
+<path d="M740.0 294.0366544229041 L815.0 320.66937745032453" stroke="#4162b0" stroke-width="3"/>
+<path d="M815.0 320.66937745032453 L890.0 374.60469829604625" stroke="#4162b0" stroke-width="3"/>
+<path d="M890.0 374.60469829604625 L965.0 459.3547683121423" stroke="#4162b0" stroke-width="3"/>
+<path d="M965.0 459.3547683121423 L1040.0 469.96947805911446" stroke="#4162b0" stroke-width="3"/>
+<path d="M1040.0 469.96947805911446 L1115.0 473.3690779211525" stroke="#4162b0" stroke-width="3"/>
+<path d="M1115.0 473.3690779211525 L1190.0 473.7474247165373" stroke="#4162b0" stroke-width="3"/>
+<circle cx="740.0" cy="294.0366544229041" r="5" fill="#4162b0"/>
+<text x="740.0" y="280.0366544229041" fill="#16334a" font-size="15" text-anchor="middle">233.64</text>
+<text x="740.0" y="536" fill="#16334a" font-size="16" text-anchor="middle">1 轮</text>
+<circle cx="815.0" cy="320.66937745032453" r="5" fill="#4162b0"/>
+<text x="815.0" y="306.66937745032453" fill="#16334a" font-size="15" text-anchor="middle">229.42</text>
+<text x="815.0" y="536" fill="#16334a" font-size="16" text-anchor="middle">2 轮</text>
+<circle cx="890.0" cy="374.60469829604625" r="5" fill="#4162b0"/>
+<text x="890.0" y="360.60469829604625" fill="#16334a" font-size="15" text-anchor="middle">220.86</text>
+<text x="890.0" y="536" fill="#16334a" font-size="16" text-anchor="middle">3 轮</text>
+<circle cx="965.0" cy="459.3547683121423" r="5" fill="#4162b0"/>
+<text x="965.0" y="445.3547683121423" fill="#16334a" font-size="15" text-anchor="middle">207.40</text>
+<text x="965.0" y="536" fill="#16334a" font-size="16" text-anchor="middle">4 轮</text>
+<circle cx="1040.0" cy="469.96947805911446" r="5" fill="#4162b0"/>
+<text x="1040.0" y="455.96947805911446" fill="#16334a" font-size="15" text-anchor="middle">205.72</text>
+<text x="1040.0" y="536" fill="#16334a" font-size="16" text-anchor="middle">5 轮</text>
+<circle cx="1115.0" cy="473.3690779211525" r="5" fill="#4162b0"/>
+<text x="1115.0" y="459.3690779211525" fill="#16334a" font-size="15" text-anchor="middle">205.18</text>
+<text x="1115.0" y="536" fill="#16334a" font-size="16" text-anchor="middle">6 轮</text>
+<circle cx="1190.0" cy="473.7474247165373" r="5" fill="#4162b0"/>
+<text x="1190.0" y="459.7474247165373" fill="#16334a" font-size="15" text-anchor="middle">205.12</text>
+<text x="1190.0" y="536" fill="#16334a" font-size="16" text-anchor="middle">7 轮</text>
+<text x="46" y="618" fill="#00776e" font-size="19" text-anchor="start">第 5 轮后分组仍有变化，第 7 轮更新后稳定。迭代上限决定最多算几轮，算法可以提前停止。</text>
+</g></svg>

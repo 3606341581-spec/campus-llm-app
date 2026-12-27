@@ -1,0 +1,36 @@
+{
+  "validation_seeds": [
+    11,
+    23,
+    37
+  ],
+  "test_seed": 20261225,
+  "model_seed": 42,
+  "validation_mean_p10": {
+    "ItemKNN": 0.021929824561403508,
+    "Popularity": 0.0043859649122807015,
+    "Friends": 0.012280701754385965,
+    "Blend_0.25": 0.022807017543859647,
+    "Blend_0.5": 0.02017543859649123,
+    "Blend_0.75": 0.01929824561403509,
+    "SocialMF_0.0": 0.007894736842105263,
+    "SocialMF_0.2": 0.007894736842105263,
+    "SocialMF_0.6": 0.011403508771929825,
+    "SocialMF_1.2": 0.015789473684210527
+  },
+  "selected": "Blend_0.25",
+  "selected_social": "SocialMF_1.2",
+  "final": {
+    "stage": "test",
+    "seed": 20261225,
+    "strategy": "Blend_0.25",
+    "cold_users": 20,
+    "testable": 17,
+    "positives": 17,
+    "hits": 8,
+    "cold_p10": 0.04,
+    "cold_r10": 0.47058823529411764,
+    "overall_p10": 0.214687,
+    "overall_r10": 0.708247
+  }
+}
