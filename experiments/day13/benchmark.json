@@ -1,0 +1,19 @@
+{
+  "users": 320,
+  "rounds": 3,
+  "k": 10,
+  "warm_ms": 4.0208,
+  "p95_ms": {
+    "handler_miss": 0.0839,
+    "handler_hit": 0.0015,
+    "asgi_miss": 0.3638,
+    "asgi_hit": 0.2273
+  },
+  "miss_stage_p95_ms": {
+    "explain": 0.042,
+    "json": 0.0206,
+    "other": 0.0144
+  },
+  "body_sha256": "d9f6fe84583b7578830949bf07b3b27f47df755a9863005673b097ea3dd06fab",
+  "returned": 3079
+}
