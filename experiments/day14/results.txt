@@ -1,0 +1,22 @@
+Running 6/search
+Running 7/search
+Running 8/compare
+Running 9/compare
+Running 10/optimize
+Running 10/zero_history
+Running 11/benchmark
+Running 12/evaluate
+PASS fold records = 135
+PASS test macro F1 = 0.9151966454598034
+PASS silhouette = 0.14328342363537933
+PASS clustering runs = 105
+PASS seed pairs = 210
+PASS Original cold P@10 = 0.01
+PASS Fixed cold P@10 = 0.03
+PASS ItemKNN cold P@10 = 0.045
+PASS blend hits = 8
+PASS batch checks = 5
+PASS lists = 8000
+PASS ItemKNN P@10 = 0.2119375
+PASS rerank P@10 = 0.194625
+PASS rerank ILD = 0.663375
